@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJO Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-users"></i></div>
+      <span class="brand-text">AJO</span>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-link active"><i class="fa-solid fa-house"></i><span>Dashboard</span></button>
+      <button class="nav-link"><i class="fa-solid fa-user-group"></i><span>Groups</span></button>
+      <button class="nav-link"><i class="fa-solid fa-wallet"></i><span>Wallet</span></button>
+      <button class="nav-link"><i class="fa-solid fa-retweet"></i><span>Transactions</span></button>
+      <button class="nav-link"><i class="fa-regular fa-message"></i><span>Messages</span></button>
+      <button class="nav-link"><i class="fa-solid fa-user-plus"></i><span>Invite & Earn</span></button>
+      <button class="nav-link support-link"><i class="fa-regular fa-circle-question"></i><span>Support</span><b>NEW</b></button>
+      <button class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="side-card invite-card">
+        <h3>Invite your friends</h3>
+        <p>Earn rewards when you invite friends to join AJO.</p>
+        <i class="fa-solid fa-gift gift-icon"></i>
+        <button id="inviteNowBtn">Invite Now</button>
+      </div>
+
+      <div class="side-card help-card">
+        <h3>Help Center</h3>
+        <p>Need help? Visit our help center or chat with us.</p>
+        <button id="contactSupportBtn"><i class="fa-solid fa-headset"></i> Contact Support</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app" id="app">
+    <header class="topbar">
+      <button class="menu-btn" id="toggleSidebar"><i class="fa-solid fa-bars"></i></button>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="globalSearch" type="text" placeholder="Search for groups, members, transactions..." />
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn"><i class="fa-regular fa-bell"></i><span>3</span></button>
+        <button class="icon-btn"><i class="fa-regular fa-message"></i><span>5</span></button>
+        <div class="profile" id="profileDropdownBtn">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="profile" />
+          <div>
+            <h4>Chinedu</h4>
+            <p>chinedu@gmail.com</p>
+          </div>
+          <i class="fa-solid fa-chevron-down"></i>
+          <div class="profile-menu" id="profileMenu">
+            <button><i class="fa-regular fa-user"></i> My Profile</button>
+            <button><i class="fa-solid fa-wallet"></i> Wallet Settings</button>
+            <button><i class="fa-solid fa-shield-halved"></i> Security</button>
+            <button><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content-grid">
+      <div class="main-column">
+        <section class="hero-row">
+          <div class="welcome">
+            <h1>Good morning, Chinedu 👋</h1>
+            <p>Here's what's happening with your AJO activities today.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="outline-btn" id="fundWalletBtn"><i class="fa-solid fa-money-bill-transfer"></i> Pay Your AJO</button>
+            <button class="green-btn" id="createGroupBtn"><i class="fa-regular fa-square-plus"></i> Create Group</button>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <p>AJO Wallet Balance <i class="fa-regular fa-eye"></i></p>
+             <small class="wallet-account-mini">Acct No: 1029384756</small>
+            <div class="stat-main" style="padding-bottom: 10px;"><span class="stat-icon green"><i class="fa-solid fa-wallet"></i></span><h2>₦245,680.50</h2></div>
+
+            <button class="detail-btn" data-page="wallet">View Wallet</button>
+          </article>
+          <article class="stat-card">
+            <p>Total Contributions</p>
+            <div class="stat-main"><span class="stat-icon green"><i class="fa-regular fa-money-bill-1"></i></span><div><h2>₦1,560,000.00</h2><small>Across all groups</small></div></div>
+            <button class="detail-btn" data-page="contributions">View Details</button>
+          </article>
+          <article class="stat-card">
+            <p>Active Groups</p>
+            <div class="stat-main"><span class="stat-icon purple"><i class="fa-solid fa-users"></i></span><div><h2>3</h2><small>2 active, 1 pending</small></div></div>
+            <button class="detail-btn" data-page="groups">View Groups</button>
+          </article>
+          <article class="stat-card">
+            <p>Next Payout</p>
+            <div class="stat-main"><span class="stat-icon orange"><i class="fa-regular fa-calendar-days"></i></span><div><h2>15 May, 2024</h2><small>Family Connect Ajo</small></div></div>
+            <button class="detail-btn" data-page="rotation">View Rotation</button>
+          </article>
+        </section>
+
+        <section class="panel groups-panel">
+          <div class="panel-head"><h3>Your Active Groups</h3><button class="detail-btn" data-page="groups">View all groups</button></div>
+          <div class="group-table">
+            <div class="table-head row"><span>Group</span><span>Amount</span><span>Members</span><span>Next Payout</span><span>Your Position</span><span>Progress</span><span></span></div>
+            <div class="row group-row">
+              <div class="group-cell"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=80&q=80"><div><strong>Family Connect Ajo</strong><small>Monthly Contribution</small></div></div>
+              <div><strong>₦50,000</strong><small>per cycle</small></div><div><strong>12</strong><small>/ 12</small></div><div><strong>15 May, 2024</strong><small class="success">5 days to go</small></div><div><strong>3rd</strong><small>in rotation</small></div><div class="progress-wrap"><div class="bar"><i style="width:72%"></i></div><small>7/12 paid</small></div><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            </div>
+            <div class="row group-row">
+              <div class="group-cell"><img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=80&q=80"><div><strong>Friends Forever</strong><small>Weekly Contribution</small></div></div>
+              <div><strong>₦20,000</strong><small>per cycle</small></div><div><strong>10</strong><small>/ 10</small></div><div><strong>2 May, 2024</strong><small class="success">Today</small></div><div><strong>5th</strong><small>in rotation</small></div><div class="progress-wrap"><div class="bar"><i style="width:60%"></i></div><small>6/10 paid</small></div><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            </div>
+            <div class="row group-row">
+              <div class="group-cell"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=80&q=80"><div><strong>Work Buddies</strong><small>Monthly Contribution</small></div></div>
+              <div><strong>₦10,000</strong><small>per cycle</small></div><div><strong>8</strong><small>/ 10</small></div><div><strong>25 April, 2024</strong><small>Completed</small></div><div><strong>2nd</strong><small>in rotation</small></div><div class="progress-wrap"><div class="bar"><i style="width:78%"></i></div><small>7/8 paid</small></div><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <section class="panel transaction-panel">
+            <div class="panel-head"><h3>Recent Transactions</h3><button class="detail-btn" data-page="transactions">View all</button></div>
+            <div class="tx-list">
+              <div class="tx-item"><span class="circle green"><i class="fa-solid fa-arrow-down"></i></span><div class="tx-text"><strong>Contribution Paid</strong><small>Family Connect Ajo</small></div><div class="tx-amount plus">+ ₦50,000<small>Today, 9:20 AM</small></div></div>
+              <div class="tx-item"><span class="circle orange"><i class="fa-solid fa-arrow-up"></i></span><div class="tx-text"><strong>Withdrawal to Bank</strong><small>Access Bank **** 1234</small></div><div class="tx-amount minus">- ₦100,000<small>Yesterday, 4:30 PM</small></div></div>
+              <div class="tx-item"><span class="circle green"><i class="fa-solid fa-arrow-down"></i></span><div class="tx-text"><strong>Payout Received</strong><small>Friends Forever</small></div><div class="tx-amount plus">+ ₦200,000<small>22 Apr, 10:15 AM</small></div></div>
+              <div class="tx-item"><span class="circle orange"><i class="fa-solid fa-gear"></i></span><div class="tx-text"><strong>Service Charge</strong><small>For withdrawal</small></div><div class="tx-amount red">- ₦100<small>22 Apr, 10:15 AM</small></div></div>
+            </div>
+          </section>
+
+          <section class="panel chart-panel">
+            <div class="panel-head"><h3>Contribution Overview</h3><select id="chartFilter"><option>This Month</option><option>This Year</option><option>All Time</option></select></div>
+            <p>Total Contributions</p>
+            <div class="chart-title"><h2 id="chartTotal">₦1,560,000.00</h2><span>+ 12.5%</span><small id="chartLabel">vs last month</small></div>
+            <div class="fake-chart" id="fakeChart">
+              <div class="chart-tooltip" id="chartTooltip">₦1,560,000</div>
+              <svg viewBox="0 0 520 200" preserveAspectRatio="none">
+                <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16b85f" stop-opacity=".22"/><stop offset="1" stop-color="#16b85f" stop-opacity="0"/></linearGradient></defs>
+                <polyline id="linePath" fill="none" stroke="#11a957" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="0,170 70,120 135,75 205,70 275,45 345,50 425,30 520,10"/>
+                <polygon id="areaPath" fill="url(#area)" points="0,170 70,120 135,75 205,70 275,45 345,50 425,30 520,10 520,200 0,200"/>
+                <g id="chartDots"></g>
+              </svg>
+              <div class="x-axis"><span>1 Apr</span><span>8 Apr</span><span>15 Apr</span><span>22 Apr</span><span>29 Apr</span></div>
+            </div>
+          </section>
+        </section>
+      </div>
+
+      <aside class="right-column">
+        <section class="panel invite-panel"><h3>Group Invitation</h3><p>Invite friends to join your group and grow together.</p><div class="invite-link" id="copyInviteLink"><span id="inviteUrl">https://ajo.com/join/7X8K9L</span><i class="fa-regular fa-copy"></i></div><button class="green-btn" id="shareInviteBtn"><i class="fa-solid fa-share-nodes"></i> Share Invite Link</button></section>
+        <section class="panel activity-panel"><div class="panel-head"><h3>Recent Activity</h3><button class="detail-btn" data-page="activity">View all</button></div><div class="activity-list"><div><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80"><p><strong>Amaka joined the group</strong><small>Family Connect Ajo</small></p><time>2m ago</time></div><div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80"><p><strong>Emeka made a payment</strong><small>Friends Forever</small></p><time>10m ago</time></div><div><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=80&q=80"><p><strong>Grace received payout</strong><small>Work Buddies</small></p><time>1h ago</time></div><div><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80"><p><strong>Tunde requested to leave</strong><small>Family Connect Ajo</small></p><time>2h ago</time></div></div></section>
+        <section class="panel chat-panel"><div class="panel-head"><h3>Group Chat</h3><button id="viewAllChatsBtn">View all</button></div><div class="chat-list"><div class="chat-item" data-chat="family"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=80&q=80"><p><strong>Family Connect Ajo</strong><small>Chinedu: Don't forget our next m...</small></p><time>9:20</time><b>3</b></div><div class="chat-item" data-chat="friends"><img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=80&q=80"><p><strong>Friends Forever</strong><small>Amaka: Payment confirmed ✅</small></p><time>8:45</time><b>2</b></div><div class="chat-item" data-chat="work"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=80&q=80"><p><strong>Work Buddies</strong><small>Emeka: Thanks everyone 🙏</small></p><time>Yesterday</time></div><div class="chat-item" data-chat="support"><span class="support-avatar"><i class="fa-solid fa-users"></i></span><p><strong>General Support</strong><small>AJO Support: How can we help you?</small></p><time>Yesterday</time></div></div><button class="open-message" id="openMessagesBtn">Open Messages <i class="fa-regular fa-message"></i></button></section>
+      </aside>
+    </section>
+    <section class="messages-dashboard" id="messagesDashboard">
+      <div class="messages-shell">
+        <aside class="messages-list-panel">
+          <div class="messages-list-head">
+            <button id="backToDashboard" class="back-chat-btn"><i class="fa-solid fa-arrow-left"></i></button>
+            <h2>Chats</h2>
+          </div>
+          <div class="message-search"><i class="fa-solid fa-magnifying-glass"></i><input id="chatSearch" type="text" placeholder="Search chats..."></div>
+          <div class="message-chat active" data-chat="family"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=80&q=80"><div><strong>Family Connect Ajo</strong><small>Chinedu: Don't forget our next meeting...</small></div><time>9:20</time><b>3</b></div>
+          <div class="message-chat" data-chat="friends"><img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=80&q=80"><div><strong>Friends Forever</strong><small>Amaka: Payment confirmed ✅</small></div><time>8:45</time><b>2</b></div>
+          <div class="message-chat" data-chat="work"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=80&q=80"><div><strong>Work Buddies</strong><small>Emeka: Thanks everyone 🙏</small></div><time>Yesterday</time></div>
+          <div class="message-chat" data-chat="support"><span class="support-avatar"><i class="fa-solid fa-users"></i></span><div><strong>General Support</strong><small>AJO Support: How can we help you?</small></div><time>Yesterday</time></div>
+        </aside>
+
+        <section class="chat-window">
+          <div class="chat-window-head">
+            <div class="chat-profile-click" id="chatProfileBtn">
+              <div class="active-chat-avatar"><img id="activeChatImg" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=80&q=80"></div>
+              <div><h3 id="activeChatTitle">Family Connect Ajo</h3><p id="activeChatSub">12 members • Active</p></div>
+            </div>
+            <button id="chatCallBtn"><i class="fa-solid fa-phone"></i></button>
+            <button id="chatMoreBtn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+            <div class="chat-more-menu" id="chatMoreMenu">
+              <button data-action="members"><i class="fa-solid fa-users"></i> View members</button>
+              <button data-action="search"><i class="fa-solid fa-magnifying-glass"></i> Search in chat</button>
+              <button data-action="mute"><i class="fa-regular fa-bell-slash"></i> Mute notifications</button>
+              <button data-action="leave" class="danger"><i class="fa-solid fa-right-from-bracket"></i> Leave chat</button>
+            </div>
+          </div>
+          <div class="chat-body" id="chatBody">
+            <span class="today-pill">Today</span>
+            <div class="bubble incoming"><strong>Chinedu</strong><p>Happy new month family! 👋</p><small>9:20 AM</small></div>
+            <div class="bubble incoming"><strong>Amaka</strong><p>Yes o! Let's keep it up 💪</p><small>9:21 AM</small></div>
+            <div class="bubble incoming"><strong>Emeka</strong><p>Payment done ✅</p><small>9:22 AM</small></div>
+            <div class="bubble outgoing"><p>Payment confirmed ✅</p><small>9:24 AM</small></div>
+          </div>
+          <form class="chat-compose" id="chatCompose">
+            <button type="button" id="emojiBtn"><i class="fa-regular fa-face-smile"></i></button>
+            <div class="emoji-picker" id="emojiPicker">😀 😍 😂 😊 👍 🙏 ✅ 💚 🎉 🔥 💪 😢 😎</div>
+            <input id="chatInput" type="text" placeholder="Type a message...">
+            <input id="fileInput" type="file" hidden>
+            <button type="button" id="attachBtn"><i class="fa-solid fa-paperclip"></i></button>
+            <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="detail-page" id="detailPage">
+      <div class="detail-shell">
+        <div id="detailContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="leaveModal">
+    <div class="modal">
+      <h3>Leave Group</h3>
+      <p>Please state your reason for leaving this group.</p>
+      <textarea id="leaveReason" placeholder="Type your reason here..."></textarea>
+      <div class="modal-actions"><button class="cancel-modal">Cancel</button><button class="okay-modal">Okay</button></div>
+    </div>
+  </div>
+
+
+  <div class="toast" id="toast">Link copied</div>
+
+  <div class="modal-backdrop" id="inviteModal">
+    <div class="modal">
+      <h3>Invite Friends</h3>
+      <p>Share this link with friends so they can join your AJO group.</p>
+      <div class="modal-link"><span>https://ajo.com/join/7X8K9L</span><button id="modalCopyBtn">Copy</button></div>
+      <div class="modal-actions"><button class="cancel-invite-modal">Close</button><button class="okay-invite-modal">Share</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="supportModal">
+    <div class="modal">
+      <h3>Help Center</h3>
+      <p>Choose how you want to get help.</p>
+      <div class="support-options">
+        <button><i class="fa-solid fa-robot"></i><span>Chat with AI Support</span></button>
+        <button><i class="fa-solid fa-headset"></i><span>Contact Customer Care</span></button>
+        <button><i class="fa-regular fa-circle-question"></i><span>View FAQs</span></button>
+      </div>
+      <div class="modal-actions"><button class="cancel-support-modal">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="fundModal">
+    <div class="modal pay-ajo-modal">
+      <h3>Pay Your AJO</h3>
+      <p>Select the AJO group you want to pay. The amount will be deducted from your AJO wallet.</p>
+
+      <div class="wallet-account-box">
+        <div>
+          <small>Your AJO Wallet Account</small>
+          <strong>1029384756</strong>
+          <span>Providus Bank • AJO Technologies</span>
+        </div>
+        <button type="button" id="copyWalletAccount">Copy</button>
+      </div>
+
+      <div class="wallet-balance-row">
+        <span>Available Wallet Balance</span>
+        <strong id="payModalBalance">₦245,680.50</strong>
+      </div>
+
+      <label class="form-label" for="fundGroup">Select AJO Group</label>
+      <select class="form-input" id="fundGroup">
+        <option value="Family Connect Ajo" data-due="50000">Family Connect Ajo — ₦50,000 due</option>
+        <option value="Friends Forever" data-due="20000">Friends Forever — ₦20,000 due</option>
+        <option value="Work Buddies" data-due="10000">Work Buddies — ₦10,000 due</option>
+      </select>
+
+      <label class="form-label" for="fundAmount">Amount to Pay</label>
+      <input class="form-input" id="fundAmount" type="number" placeholder="Enter amount e.g 50000">
+
+      <div class="modal-actions"><button class="close-fund">Cancel</button><button class="okay-fund">Pay</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="createGroupModal">
+    <div class="modal">
+      <h3>Create AJO Group</h3>
+      <p>Set up a new contribution group and invite members.</p>
+      <input class="form-input" id="groupName" type="text" placeholder="Group name">
+      <input class="form-input" id="groupAmount" type="number" placeholder="Contribution amount">
+      <select class="form-input" id="groupFrequency"><option>Monthly</option><option>Weekly</option><option>Daily</option></select>
+      <input class="form-input" id="groupMembers" type="number" placeholder="Maximum members">
+      <div class="modal-actions"><button class="close-create">Cancel</button><button class="okay-create">Create Group</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="membersModal">
+    <div class="modal members-modal">
+      <h3 id="membersTitle">Group Members</h3>
+      <p id="membersSub">Admins and members in this group.</p>
+      <div class="member-list" id="memberList"></div>
+      <div class="modal-actions"><button class="close-members">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="supportChatModal">
+    <div class="modal support-chat-modal">
+      <div class="support-chat-head"><h3>AI Support Chatbot</h3><button class="close-support-chat"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="support-chat-body" id="supportChatBody">
+        <div class="bot-msg">Hello 👋 I’m AJO AI Support. Tell me what you need help with.</div>
+      </div>
+      <form class="support-chat-form" id="supportChatForm">
+        <input id="supportChatInput" type="text" placeholder="Type your complaint...">
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+      <button class="human-rep-btn" id="humanRepBtn"><i class="fa-solid fa-headset"></i> Problem not resolved? Contact human customer care</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

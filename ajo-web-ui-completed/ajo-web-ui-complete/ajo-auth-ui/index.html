@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJO Auth UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="brand-panel">
+      <div class="brand-top">
+        <div class="logo-mark">👥</div>
+        <h1>AJO</h1>
+      </div>
+
+      <div class="brand-content">
+        <span class="pill">Secure • Automated • Transparent</span>
+        <h2>Save together with people you trust.</h2>
+        <p>Create or join ajo groups, pay from your wallet, track your rotation, and receive payouts securely.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card"><strong>₦245K+</strong><span>Wallet tracking</span></div>
+          <div class="feature-card"><strong>Auto</strong><span>Rotation payout</span></div>
+          <div class="feature-card"><strong>24/7</strong><span>AI support</span></div>
+        </div>
+      </div>
+
+      <div class="brand-footer">
+        <span>Protected AJO wallet account</span>
+        <span>Admin cannot access funds</span>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <div class="floating-orb orb-one"></div>
+      <div class="floating-orb orb-two"></div>
+
+      <div class="mobile-logo">
+        <div class="logo-mark">👥</div>
+        <h1>AJO</h1>
+      </div>
+
+      <div class="auth-card active" id="welcomeScreen">
+        <div class="card-icon">👋</div>
+        <h2>Welcome to AJO</h2>
+        <p class="muted">Your secure digital ajo wallet and contribution group platform.</p>
+        <button class="primary-btn" data-open="registerScreen">Create Account</button>
+        <button class="secondary-btn" data-open="loginScreen">Login</button>
+      </div>
+
+      <form class="auth-card" id="registerScreen">
+        <button type="button" class="back-btn" data-open="welcomeScreen">← Back</button>
+        <div class="card-icon">✨</div>
+        <h2>Create Account</h2>
+        <p class="muted">Set up your account and start managing your ajo groups securely.</p>
+
+        <div class="input-grid">
+          <div>
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your full name" required />
+          </div>
+          <div>
+            <label>Phone Number</label>
+            <input type="tel" id="regPhone" placeholder="+234 801 234 5678" required />
+          </div>
+        </div>
+
+        <label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="Enter your email" required />
+
+        <label>Password</label>
+        <div class="password-box">
+          <input type="password" id="regPassword" placeholder="Create password" required />
+          <button type="button" class="toggle-pass">Show</button>
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="password-box">
+          <input type="password" id="regConfirm" placeholder="Confirm password" required />
+          <button type="button" class="toggle-pass">Show</button>
+        </div>
+
+        <button class="primary-btn" type="submit">Create Account</button>
+        <p class="switch-text">Already have an account? <button type="button" data-open="loginScreen">Login</button></p>
+      </form>
+
+      <form class="auth-card" id="loginScreen">
+        <button type="button" class="back-btn" data-open="welcomeScreen">← Back</button>
+        <div class="card-icon">🔐</div>
+        <h2>Welcome Back</h2>
+        <p class="muted">Login to continue managing your wallet, groups, chats, and payouts.</p>
+
+        <label>Email or Phone Number</label>
+        <div class="input-wrap">
+          <span>✉️</span>
+          <input type="text" id="loginId" placeholder="Email or phone number" required />
+        </div>
+
+        <label>Password</label>
+        <div class="password-box input-wrap">
+          <span>🔒</span>
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
+          <button type="button" class="toggle-pass">Show</button>
+        </div>
+
+        <div class="form-row">
+          <label class="check-label"><input type="checkbox" /> Remember me</label>
+          <button type="button" class="text-btn" data-open="forgotScreen">Forgot password?</button>
+        </div>
+
+        <button class="primary-btn" type="submit">Login</button>
+
+        <p class="switch-text">New to AJO? <button type="button" data-open="registerScreen">Create account</button></p>
+      </form>
+
+      <form class="auth-card" id="otpScreen">
+        <button type="button" class="back-btn" data-open="registerScreen">← Back</button>
+        <div class="card-icon">✅</div>
+        <h2>Verify OTP</h2>
+        <p class="muted">Enter the 6-digit code sent to your email or phone number.</p>
+
+        <div class="otp-group">
+          <input maxlength="1" inputmode="numeric" />
+          <input maxlength="1" inputmode="numeric" />
+          <input maxlength="1" inputmode="numeric" />
+          <input maxlength="1" inputmode="numeric" />
+          <input maxlength="1" inputmode="numeric" />
+          <input maxlength="1" inputmode="numeric" />
+        </div>
+
+        <button class="primary-btn" type="submit">Verify Account</button>
+        <p class="switch-text">Didn’t get code? <button type="button" id="resendOtp">Resend OTP</button></p>
+      </form>
+
+      <form class="auth-card" id="forgotScreen">
+        <button type="button" class="back-btn" data-open="loginScreen">← Back</button>
+        <div class="card-icon">🔑</div>
+        <h2>Forgot Password</h2>
+        <p class="muted">Enter your email or phone number to receive a reset code.</p>
+
+        <label>Email or Phone Number</label>
+        <div class="input-wrap">
+          <span>✉️</span>
+          <input type="text" id="forgotId" placeholder="Email or phone number" required />
+        </div>
+
+        <button class="primary-btn" type="submit">Send Reset Code</button>
+      </form>
+
+      <form class="auth-card" id="resetScreen">
+        <button type="button" class="back-btn" data-open="loginScreen">← Back</button>
+        <div class="card-icon">🛡️</div>
+        <h2>Reset Password</h2>
+        <p class="muted">Create a new password for your AJO account.</p>
+
+        <label>Reset Code</label>
+        <input type="text" placeholder="Enter reset code" required />
+
+        <label>New Password</label>
+        <div class="password-box">
+          <input type="password" placeholder="New password" required />
+          <button type="button" class="toggle-pass">Show</button>
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="password-box">
+          <input type="password" placeholder="Confirm password" required />
+          <button type="button" class="toggle-pass">Show</button>
+        </div>
+
+        <button class="primary-btn" type="submit">Reset Password</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
